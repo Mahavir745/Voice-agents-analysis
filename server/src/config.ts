@@ -6,8 +6,8 @@ const envPath = path.join(ROOT, '.env');
 if (existsSync(envPath)) process.loadEnvFile(envPath);
 
 export const HOST = process.env.HOST?.trim() || '127.0.0.1';
-// Not "PORT": dev tools commonly export PORT for the web server and would collide.
-export const PORT = Number(process.env.SERVER_PORT) || 8787;
+// SERVER_PORT wins locally; hosted platforms such as Render inject PORT.
+export const PORT = Number(process.env.SERVER_PORT || process.env.PORT) || 8787;
 export const APP_PASSWORD = process.env.APP_PASSWORD?.trim() || '';
 export const DATA_DIR = path.join(ROOT, 'data');
 export const AUDIO_DIR = path.join(DATA_DIR, 'audio');

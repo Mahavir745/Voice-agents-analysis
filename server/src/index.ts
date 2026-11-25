@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { timingSafeEqual } from 'node:crypto';
 import path from 'node:path';
 import Fastify, { type FastifyRequest } from 'fastify';
+import fastifyStatic from '@fastify/static';
 import { WebSocketServer } from 'ws';
 import {
   APP_PASSWORD,
@@ -325,6 +326,18 @@ app.delete('/api/data', async (req, reply) => {
   store.wipeAll();
   return { ok: true };
 });
+
+// In production the API and built React application share one Render service/domain.
+if (process.env.NODE_ENV === 'production') {
+  const webRoot = path.join(ROOT, 'web', 'dist');
+  await app.register(fastifyStatic, { root: webRoot });
+  app.setNotFoundHandler((req, reply) => {
+    if (req.raw.method === 'GET' && !req.url.startsWith('/api/')) {
+      return reply.type('text/html').sendFile('index.html');
+    }
+    return reply.code(404).send({ error: 'not found' });
+  });
+}
 
 const wss = new WebSocketServer({ noServer: true });
 app.server.on('upgrade', (req, socket, head) => {

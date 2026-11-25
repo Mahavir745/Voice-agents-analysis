@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@bakeoff/shared": "*",
+    "@fastify/static": "^10.1.12",
     "@google/genai": "^3.6.1",
     "fastify": "^5.2.0",
     "ws": "^8.18.0"
