@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speech-to-speech bake-off report (synthetic sample)</title>
+    <style>
+      :root {
+        --page: #f9f9f7;
+        --card: #fcfcfb;
+        --ink: #0b0b0b;
+        --ink2: #52514e;
+        --line: #e1e0d9;
+        --warn-bg: #fff4d6;
+        --warn-line: #eda100;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:where(:not([data-theme='light'])) {
+          --page: #0d0d0d;
+          --card: #1a1a19;
+          --ink: #f0efec;
+          --ink2: #c3c2b7;
+          --line: #2c2c2a;
+          --warn-bg: #3a2f10;
+          --warn-line: #c98500;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 8px 0;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 32px 0 8px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 4px;
+      }
+      p,
+      li {
+        color: var(--ink2);
+      }
+      .banner {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-line);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13.5px;
+        margin: 10px 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .chart {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        margin: 12px 0;
+      }
+      .cap {
+        font-size: 12.5px;
+        color: var(--ink2);
+        margin: 4px 0 0;
+      }
+
+      .viz-root {
+        color-scheme: light;
+        --surface-1: #fcfcfb;
+        --text-primary: #0b0b0b;
+        --text-secondary: #52514e;
+        --text-muted: #898781;
+        --grid: #e1e0d9;
+        --axis: #c3c2b7;
+        --series-1: #2a78d6;
+        --series-2: #eb6834;
+        --series-3: #1baf7a;
+        --series-4: #eda100;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:where(:not([data-theme='light'])) .viz-root {
+          color-scheme: dark;
+          --surface-1: #1a1a19;
+          --text-primary: #f0efec;
+          --text-secondary: #c3c2b7;
+          --text-muted: #898781;
+          --grid: #2c2c2a;
+          --axis: #383835;
+          --series-1: #3987e5;
+          --series-2: #d95926;
+          --series-3: #199e70;
+          --series-4: #c98500;
+        }
+      }
+      :root[data-theme='dark'] .viz-root {
+        color-scheme: dark;
+        --surface-1: #1a1a19;
+        --text-primary: #f0efec;
+        --text-secondary: #c3c2b7;
+        --text-muted: #898781;
+        --grid: #2c2c2a;
+        --axis: #383835;
+        --series-1: #3987e5;
+        --series-2: #d95926;
+        --series-3: #199e70;
+        --series-4: #c98500;
+      }
+      .viz-root svg {
+        max-width: 100%;
+        height: auto;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      .viz-root .t1 {
+        fill: var(--text-primary);
+        font-size: 12px;
+      }
+      .viz-root .t2 {
+        fill: var(--text-secondary);
+        font-size: 11.5px;
+      }
+      .viz-root .tm {
+        fill: var(--text-muted);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+      }
+      .viz-root .grid {
+        stroke: var(--grid);
+        stroke-width: 1;
+      }
+      .viz-root .axis {
+        stroke: var(--axis);
+        stroke-width: 1;
+      }
+      .viz-root .s1 {
+        fill: var(--series-1);
+      }
+      .viz-root .s2 {
+        fill: var(--series-2);
+      }
+      .viz-root .s3 {
+        fill: var(--series-3);
+      }
+      .viz-root .s4 {
+        fill: var(--series-4);
+      }
+      .viz-root .k1 {
+        stroke: var(--series-1);
+      }
+      .viz-root .k2 {
+        stroke: var(--series-2);
+      }
+      .viz-root .k3 {
+        stroke: var(--series-3);
+      }
+      .viz-root .k4 {
+        stroke: var(--series-4);
+      }
+      .viz-root .gap {
+        stroke: var(--surface-1);
+        stroke-width: 2;
+      }
+      .viz-root .whisker {
+        stroke-width: 2;
+        fill: none;
+      }
+      .viz-root .median {
+        stroke: var(--surface-1);
+        stroke-width: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="banner">
+        SYNTHETIC SAMPLE: every number in this report was generated by
+        scripts/generate_sample_report.ts to show the format. It is NOT a measurement of any real
+        provider.
+      </p>
+      <h1>Speech-to-speech bake-off: report</h1>
+      <p>
+        Generated 2026-11-24 · batch 54d62815 · 372 scored replies over 35 test cases, 3 repeats
+        each.
+      </p>
+      <h2>Recommendations</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Call</th>
+              <th>Based on</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Best for Hindi</td>
+              <td>≈ No winner (nominally Gemini Live)</td>
+              <td>human overall score (hi)</td>
+              <td>
+                Gemini Live is nominally ahead (4.08/5 (n=27) vs OpenAI Realtime 4.02/5 (n=28)) but
+                95% intervals overlap: no winner.
+              </td>
+            </tr>
+            <tr>
+              <td>Best for Hinglish</td>
+              <td>✔ OpenAI Realtime</td>
+              <td>human overall score (hi-en)</td>
+              <td>
+                OpenAI Realtime 4.07/5 (n=16) vs Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)
+                3.83/5 (n=15); 95% intervals do not overlap.
+              </td>
+            </tr>
+            <tr>
+              <td>Best for English (Indian accent)</td>
+              <td>≈ No winner (nominally OpenAI Realtime)</td>
+              <td>human overall score (en)</td>
+              <td>
+                OpenAI Realtime is nominally ahead (4.08/5 (n=36) vs Gemini Live 4.06/5 (n=37)) but
+                95% intervals overlap: no winner.
+              </td>
+            </tr>
+            <tr>
+              <td>Best for Tamil / Marathi / Bengali</td>
+              <td>– Not enough data</td>
+              <td>human overall score (regional)</td>
+              <td>
+                Too little data to call (Gemini Live n=9, OpenAI Realtime n=9; need at least 10
+                each).
+              </td>
+            </tr>
+            <tr>
+              <td>Best latency</td>
+              <td>✔ OpenAI Realtime</td>
+              <td>median time to first audio (per case, then across cases)</td>
+              <td>
+                OpenAI Realtime 723 ms (n=126) vs Gemini Live 836 ms (n=126); 95% intervals do not
+                overlap.
+              </td>
+            </tr>
+            <tr>
+              <td>Best speech recognition (lowest WER)</td>
+              <td>≈ No winner (nominally Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS))</td>
+              <td>median strict WER on what each provider heard</td>
+              <td>
+                Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) is nominally ahead (WER 2.9%
+                (n=120) vs Gemini Live WER 6.9% (n=126)) but 95% intervals overlap: no winner.
+              </td>
+            </tr>
+            <tr>
+              <td>Best value</td>
+              <td>✔ Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</td>
+              <td>
+                lowest cost per audio minute among providers within 0.5 of the best human score
+              </td>
+              <td>
+                Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) $0.019/min (n=120) vs Gemini Live
+                $0.040/min (n=126); gap of 54% clears the 20% threshold.
+              </td>
+            </tr>
+            <tr>
+              <td>Best interruption handling</td>
+              <td>✔ Gemini Live</td>
+              <td>median stop time after a barge-in (barge-in cases)</td>
+              <td>
+                Gemini Live 96 ms (n=6) vs OpenAI Realtime 256 ms (n=6); gap of 63% clears the 25%
+                threshold.
+              </td>
+            </tr>
+            <tr>
+              <td>Most reliable</td>
+              <td>≈ No winner (nominally Gemini Live)</td>
+              <td>failed runs plus turn errors, as a share of runs</td>
+              <td>
+                Gemini Live is nominally ahead (1.6% (n=105) vs OpenAI Realtime 2.4% (n=105)) but
+                gap of 33% is below the 50% threshold: no winner.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A provider is named only when the top two both have enough data (10 or more observations; 5
+        for interruptions) and the gap is clearly larger than noise: non-overlapping 95% intervals,
+        or a minimum relative gap where no interval exists. Otherwise the table says &quot;No
+        winner&quot; or &quot;Not enough data&quot; instead of guessing.
+      </p>
+      <h2>What was compared</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Type</th>
+              <th>Models</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OpenAI Realtime</td>
+              <td>Native speech-to-speech</td>
+              <td>gpt-realtime-2.1</td>
+            </tr>
+            <tr>
+              <td>Gemini Live</td>
+              <td>Native speech-to-speech</td>
+              <td>gemini-3.8-live</td>
+            </tr>
+            <tr>
+              <td>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</td>
+              <td>Cascaded pipeline (STT, LLM, TTS)</td>
+              <td>saaras:v4 + sarvam-105b-conversations + bulbul:v3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          Same system prompt, same input audio (clips streamed at real-time pace, byte-identical),
+          same language hint, and the same turn-end silence (700 ms by default) for every provider.
+          System prompt: &quot;You are a helpful voice assistant. Reply briefly, in the same
+          language the user speaks.&quot;
+        </li>
+        <li>
+          Unavoidable differences: voices are comparable, not identical. Gemini native-audio models
+          take no explicit language code, so language is steered only by the prompt. The Sarvam
+          cascade adds STT, LLM and TTS hops and has no server-side barge-in. Gemini&#39;s Interrupt
+          button is client-side only (barge-in cases are the fair interruption comparison).
+        </li>
+        <li>
+          OpenAI and Gemini report what they &quot;heard&quot; through a side channel that may
+          differ from what the model processed; Sarvam shows its real STT output.
+        </li>
+        <li>
+          Sarvam&#39;s adapter does not do tool calling, so those cases are marked unsupported for
+          it, not failed.
+        </li>
+      </ul>
+      <h2>Leaderboard</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Replies</th>
+              <th>TTFB median (p95)</th>
+              <th>Total median</th>
+              <th>WER</th>
+              <th>Reply language OK</th>
+              <th>Turn errors</th>
+              <th>Failed runs</th>
+              <th>Cost / turn</th>
+              <th>Cost / audio min</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OpenAI Realtime</td>
+              <td>126</td>
+              <td>723 ms (877 ms)</td>
+              <td>4599 ms</td>
+              <td>8%</td>
+              <td>95% (n=123)</td>
+              <td>2%</td>
+              <td>0/105</td>
+              <td>$0.012</td>
+              <td>$0.106 (n=126)</td>
+            </tr>
+            <tr>
+              <td>Gemini Live</td>
+              <td>126</td>
+              <td>836 ms (1085 ms)</td>
+              <td>4628 ms</td>
+              <td>7%</td>
+              <td>94% (n=124)</td>
+              <td>2%</td>
+              <td>0/105</td>
+              <td>$0.00448</td>
+              <td>$0.040 (n=126)</td>
+            </tr>
+            <tr>
+              <td>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</td>
+              <td>120</td>
+              <td>1252 ms (1608 ms)</td>
+              <td>5033 ms</td>
+              <td>3%</td>
+              <td>96% (n=116)</td>
+              <td>3%</td>
+              <td>0/105</td>
+              <td>$0.00210</td>
+              <td>$0.019 (n=120)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart viz-root">
+        <svg
+          role="img"
+          aria-label="Time to first audio per provider (box: quartiles, whiskers: 5th to 95th percentile)"
+          viewBox="0 0 720 176"
+          width="720"
+        >
+          <title>
+            Time to first audio per provider (box: quartiles, whiskers: 5th to 95th percentile)
+          </title>
+          <g transform="translate(0,0)">
+            <rect class="s1" width="10" height="10" rx="2" />
+            <text class="t2" x="15" y="9">OpenAI Realtime</text>
+          </g>
+          <g transform="translate(132,0)">
+            <rect class="s2" width="10" height="10" rx="2" />
+            <text class="t2" x="15" y="9">Gemini Live</text>
+          </g>
+          <g transform="translate(237.6,0)">
+            <rect class="s3" width="10" height="10" rx="2" />
+            <text class="t2" x="15" y="9">Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</text>
+          </g>
+          <line class="grid" x1="150" x2="150" y1="28" y2="148" />
+          <text class="tm" x="150" y="164" text-anchor="middle">0</text>
+          <line class="grid" x1="250" x2="250" y1="28" y2="148" />
+          <text class="tm" x="250" y="164" text-anchor="middle">500</text>
+          <line class="grid" x1="350" x2="350" y1="28" y2="148" />
+          <text class="tm" x="350" y="164" text-anchor="middle">1000</text>
+          <line class="grid" x1="450" x2="450" y1="28" y2="148" />
+          <text class="tm" x="450" y="164" text-anchor="middle">1500</text>
+          <line class="grid" x1="550" x2="550" y1="28" y2="148" />
+          <text class="tm" x="550" y="164" text-anchor="middle">2000</text>
+          <line class="axis" x1="150" x2="150" y1="28" y2="148" />
+          <g>
+            <title>OpenAI Realtime: median 718 ms, q1 633, q3 772, p5 525, p95 877, n=123</title>
+            <text class="t1" x="0" y="57">OpenAI Realtime</text>
+            <line class="whisker k1" x1="254.96" x2="325.48" y1="53" y2="53" />
+            <rect class="s1" x="276.6" y="45" width="27.7" height="16" rx="3" />
+            <line class="median" x1="293.6" x2="293.6" y1="45" y2="61" />
+            <text class="t2" x="562" y="57">median 718 ms · n=123</text>
+          </g>
+          <g>
+            <title>Gemini Live: median 822 ms, q1 697, q3 936, p5 518, p95 1085, n=124</title>
+            <text class="t1" x="0" y="95">Gemini Live</text>
+            <line class="whisker k2" x1="253.55" x2="366.94" y1="91" y2="91" />
+            <rect class="s2" x="289.3" y="83" width="47.9" height="16" rx="3" />
+            <line class="median" x1="314.3" x2="314.3" y1="83" y2="99" />
+            <text class="t2" x="562" y="95">median 822 ms · n=124</text>
+          </g>
+          <g>
+            <title>
+              Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS): median 1238 ms, q1 1061, q3 1360, p5
+              872, p95 1608, n=116
+            </title>
+            <text class="t1" x="0" y="133">Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</text>
+            <line class="whisker k3" x1="324.4" x2="471.6" y1="129" y2="129" />
+            <rect class="s3" x="362.1" y="121" width="59.95" height="16" rx="3" />
+            <line class="median" x1="397.5" x2="397.5" y1="121" y2="137" />
+            <text class="t2" x="562" y="133">median 1238 ms · n=116</text>
+          </g>
+        </svg>
+        <p class="cap">
+          Time to first audio after the reference speech end. Box = quartiles, whiskers = 5th to
+          95th percentile.
+        </p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>n</th>
+              <th>p5</th>
+              <th>q1</th>
+              <th>median</th>
+              <th>q3</th>
+              <th>p95</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OpenAI Realtime</td>
+              <td>123</td>
+              <td>525 ms</td>
+              <td>633 ms</td>
+              <td>718 ms</td>
+              <td>772 ms</td>
+              <td>877 ms</td>
+            </tr>
+            <tr>
+              <td>Gemini Live</td>
+              <td>124</td>
+              <td>518 ms</td>
+              <td>697 ms</td>
+              <td>822 ms</td>
+              <td>936 ms</td>
+              <td>1085 ms</td>
+            </tr>
+            <tr>
+              <td>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</td>
+              <td>116</td>
+              <td>872 ms</td>
+              <td>1061 ms</td>
+              <td>1238 ms</td>
+              <td>1360 ms</td>
+              <td>1608 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Blind human ratings (1 to 5)</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Naturalness of voice</th>
+              <th>Pronunciation / accent</th>
+              <th>Correctness of the answer</th>
+              <th>Instruction following</th>
+              <th>Emotional appropriateness</th>
+              <th>Overall [95% CI]</th>
+              <th>Best picks</th>
+              <th>Ratings / raters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OpenAI Realtime</td>
+              <td>4.33</td>
+              <td>3.58</td>
+              <td>4.12</td>
+              <td>4.19</td>
+              <td>4.04</td>
+              <td>4.05 [3.99–4.12]</td>
+              <td>37 (42%)</td>
+              <td>89 / 3</td>
+            </tr>
+            <tr>
+              <td>Gemini Live</td>
+              <td>4.16</td>
+              <td>4.04</td>
+              <td>4.07</td>
+              <td>3.97</td>
+              <td>3.94</td>
+              <td>4.04 [3.97–4.11]</td>
+              <td>33 (37%)</td>
+              <td>89 / 3</td>
+            </tr>
+            <tr>
+              <td>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</td>
+              <td>3.65</td>
+              <td>4.46</td>
+              <td>3.73</td>
+              <td>3.49</td>
+              <td>3.72</td>
+              <td>3.81 [3.73–3.88]</td>
+              <td>20 (24%)</td>
+              <td>82 / 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart viz-root">
+        <svg
+          role="img"
+          aria-label="Mean human score by category (1 to 5)"
+          viewBox="0 0 720 602"
+          width="720"
+        >
+          <title>Mean human score by category (1 to 5)</title>
+          <g transform="translate(0,0)">
+            <rect class="s1" width="10" height="10" rx="2" />
+            <text class="t2" x="15" y="9">OpenAI Realtime</text>
+          </g>
+          <g transform="translate(132,0)">
+            <rect class="s2" width="10" height="10" rx="2" />
+            <text class="t2" x="15" y="9">Gemini Live</text>
+          </g>
+          <g transform="translate(237.6,0)">
+            <rect class="s3" width="10" height="10" rx="2" />
+            <text class="t2" x="15" y="9">Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</text>
+          </g>
+          <line class="grid" x1="190" x2="190" y1="28" y2="574" />
+          <text class="tm" x="190" y="590" text-anchor="middle">0</text>
+          <line class="grid" x1="291.2" x2="291.2" y1="28" y2="574" />
+          <text class="tm" x="291.2" y="590" text-anchor="middle">1</text>
+          <line class="grid" x1="392.4" x2="392.4" y1="28" y2="574" />
+          <text class="tm" x="392.4" y="590" text-anchor="middle">2</text>
+          <line class="grid" x1="493.6" x2="493.6" y1="28" y2="574" />
+          <text class="tm" x="493.6" y="590" text-anchor="middle">3</text>
+          <line class="grid" x1="594.8" x2="594.8" y1="28" y2="574" />
+          <text class="tm" x="594.8" y="590" text-anchor="middle">4</text>
+          <line class="grid" x1="696" x2="696" y1="28" y2="574" />
+          <text class="tm" x="696" y="590" text-anchor="middle">5</text>
+          <line class="axis" x1="190" x2="190" y1="28" y2="574" />
+          <text class="t1" x="0" y="57.5">brevity</text>
+          <path class="s1 gap" d="M190,38H583.13a3,3 0 0 1 3,3V44a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · brevity: 3.91</title>
+          </path>
+          <path class="s2 gap" d="M190,49H603.37a3,3 0 0 1 3,3V55a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · brevity: 4.11</title>
+          </path>
+          <path class="s3 gap" d="M190,60H588.91a3,3 0 0 1 3,3V66a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · brevity: 3.97</title>
+          </path>
+          <text class="t1" x="0" y="102.5">emotional_tone</text>
+          <path class="s1 gap" d="M190,83H571.56a3,3 0 0 1 3,3V89a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · emotional_tone: 3.8</title>
+          </path>
+          <path class="s2 gap" d="M190,94H605.29a3,3 0 0 1 3,3V100a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · emotional_tone: 4.13</title>
+          </path>
+          <path class="s3 gap" d="M190,105H564.81a3,3 0 0 1 3,3V111a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · emotional_tone: 3.73</title>
+          </path>
+          <text class="t1" x="0" y="147.5">english_indian_accent</text>
+          <path class="s1 gap" d="M190,128H605.29a3,3 0 0 1 3,3V134a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · english_indian_accent: 4.13</title>
+          </path>
+          <path class="s2 gap" d="M190,139H598.55a3,3 0 0 1 3,3V145a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · english_indian_accent: 4.07</title>
+          </path>
+          <path class="s3 gap" d="M190,150H558.07a3,3 0 0 1 3,3V156a3,3 0 0 1 -3,3H190Z">
+            <title>
+              Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · english_indian_accent: 3.67
+            </title>
+          </path>
+          <text class="t1" x="0" y="192.5">hindi_qa</text>
+          <path class="s1 gap" d="M190,173H606.98a3,3 0 0 1 3,3V179a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · hindi_qa: 4.15</title>
+          </path>
+          <path class="s2 gap" d="M190,184H596.86a3,3 0 0 1 3,3V190a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · hindi_qa: 4.05</title>
+          </path>
+          <path class="s3 gap" d="M190,195H581.68a3,3 0 0 1 3,3V201a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · hindi_qa: 3.9</title>
+          </path>
+          <text class="t1" x="0" y="237.5">hinglish</text>
+          <path class="s1 gap" d="M190,218H585.05a3,3 0 0 1 3,3V224a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · hinglish: 3.93</title>
+          </path>
+          <path class="s2 gap" d="M190,229H576.06a3,3 0 0 1 3,3V235a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · hinglish: 3.84</title>
+          </path>
+          <path class="s3 gap" d="M190,240H578.31a3,3 0 0 1 3,3V246a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · hinglish: 3.87</title>
+          </path>
+          <text class="t1" x="0" y="282.5">instruction_tools</text>
+          <path class="s1 gap" d="M190,263H601.92a3,3 0 0 1 3,3V269a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · instruction_tools: 4.1</title>
+          </path>
+          <path class="s2 gap" d="M190,274H598.55a3,3 0 0 1 3,3V280a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · instruction_tools: 4.07</title>
+          </path>
+          <path class="s3 gap" d="M190,285H564.81a3,3 0 0 1 3,3V291a3,3 0 0 1 -3,3H190Z">
+            <title>
+              Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · instruction_tools: 3.73
+            </title>
+          </path>
+          <text class="t1" x="0" y="327.5">interruption</text>
+          <path class="s1 gap" d="M190,308H593.49a3,3 0 0 1 3,3V314a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · interruption: 4.02</title>
+          </path>
+          <path class="s2 gap" d="M190,319H603.61a3,3 0 0 1 3,3V325a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · interruption: 4.12</title>
+          </path>
+          <path class="s3 gap" d="M190,330H577.08a3,3 0 0 1 3,3V336a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · interruption: 3.85</title>
+          </path>
+          <text class="t1" x="0" y="372.5">multi_turn</text>
+          <path class="s1 gap" d="M190,353H607.99a3,3 0 0 1 3,3V359a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · multi_turn: 4.16</title>
+          </path>
+          <path class="s2 gap" d="M190,364H589.1a3,3 0 0 1 3,3V370a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · multi_turn: 3.97</title>
+          </path>
+          <path class="s3 gap" d="M190,375H568.86a3,3 0 0 1 3,3V381a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · multi_turn: 3.77</title>
+          </path>
+          <text class="t1" x="0" y="417.5">names_places</text>
+          <path class="s1 gap" d="M190,398H601.92a3,3 0 0 1 3,3V404a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · names_places: 4.1</title>
+          </path>
+          <path class="s2 gap" d="M190,409H581.68a3,3 0 0 1 3,3V415a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · names_places: 3.9</title>
+          </path>
+          <path class="s3 gap" d="M190,420H612.04a3,3 0 0 1 3,3V426a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · names_places: 4.2</title>
+          </path>
+          <text class="t1" x="0" y="462.5">noisy_fast_hesitant</text>
+          <path class="s1 gap" d="M190,443H591.8a3,3 0 0 1 3,3V449a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · noisy_fast_hesitant: 4</title>
+          </path>
+          <path class="s2 gap" d="M190,454H566.5a3,3 0 0 1 3,3V460a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · noisy_fast_hesitant: 3.75</title>
+          </path>
+          <path class="s3 gap" d="M190,465H581.68a3,3 0 0 1 3,3V471a3,3 0 0 1 -3,3H190Z">
+            <title>
+              Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · noisy_fast_hesitant: 3.9
+            </title>
+          </path>
+          <text class="t1" x="0" y="507.5">numbers_dates</text>
+          <path class="s1 gap" d="M190,488H605.29a3,3 0 0 1 3,3V494a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · numbers_dates: 4.13</title>
+          </path>
+          <path class="s2 gap" d="M190,499H606.26a3,3 0 0 1 3,3V505a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · numbers_dates: 4.14</title>
+          </path>
+          <path class="s3 gap" d="M190,510H536.86a3,3 0 0 1 3,3V516a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · numbers_dates: 3.46</title>
+          </path>
+          <text class="t1" x="0" y="552.5">regional</text>
+          <path class="s1 gap" d="M190,533H594.05a3,3 0 0 1 3,3V539a3,3 0 0 1 -3,3H190Z">
+            <title>OpenAI Realtime · regional: 4.02</title>
+          </path>
+          <path class="s2 gap" d="M190,544H607.54a3,3 0 0 1 3,3V550a3,3 0 0 1 -3,3H190Z">
+            <title>Gemini Live · regional: 4.16</title>
+          </path>
+          <path class="s3 gap" d="M190,555H569.03a3,3 0 0 1 3,3V561a3,3 0 0 1 -3,3H190Z">
+            <title>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS) · regional: 3.78</title>
+          </path>
+        </svg>
+        <p class="cap">Mean overall human score by test category.</p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>OpenAI Realtime</th>
+              <th>Gemini Live</th>
+              <th>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>brevity</td>
+              <td>3.91</td>
+              <td>4.11</td>
+              <td>3.97</td>
+            </tr>
+            <tr>
+              <td>emotional_tone</td>
+              <td>3.80</td>
+              <td>4.13</td>
+              <td>3.73</td>
+            </tr>
+            <tr>
+              <td>english_indian_accent</td>
+              <td>4.13</td>
+              <td>4.07</td>
+              <td>3.67</td>
+            </tr>
+            <tr>
+              <td>hindi_qa</td>
+              <td>4.15</td>
+              <td>4.05</td>
+              <td>3.90</td>
+            </tr>
+            <tr>
+              <td>hinglish</td>
+              <td>3.93</td>
+              <td>3.84</td>
+              <td>3.87</td>
+            </tr>
+            <tr>
+              <td>instruction_tools</td>
+              <td>4.10</td>
+              <td>4.07</td>
+              <td>3.73</td>
+            </tr>
+            <tr>
+              <td>interruption</td>
+              <td>4.02</td>
+              <td>4.12</td>
+              <td>3.85</td>
+            </tr>
+            <tr>
+              <td>multi_turn</td>
+              <td>4.16</td>
+              <td>3.97</td>
+              <td>3.77</td>
+            </tr>
+            <tr>
+              <td>names_places</td>
+              <td>4.10</td>
+              <td>3.90</td>
+              <td>4.20</td>
+            </tr>
+            <tr>
+              <td>noisy_fast_hesitant</td>
+              <td>4.00</td>
+              <td>3.75</td>
+              <td>3.90</td>
+            </tr>
+            <tr>
+              <td>numbers_dates</td>
+              <td>4.13</td>
+              <td>4.14</td>
+              <td>3.46</td>
+            </tr>
+            <tr>
+              <td>regional</td>
+              <td>4.02</td>
+              <td>4.16</td>
+              <td>3.78</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>By language</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Language</th>
+              <th>OpenAI Realtime</th>
+              <th>Gemini Live</th>
+              <th>Sarvam (cascaded: Saaras STT + LLM + Bulbul TTS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>bn</td>
+              <td>TTFB 705 ms · WER 29% · lang 100% · human 3.90 (n=6)</td>
+              <td>TTFB 943 ms · WER 21% · lang 100% · human 4.00 (n=6)</td>
+              <td>TTFB 1370 ms · WER 8% · lang 100% · human 4.20 (n=6)</td>
+            </tr>
+            <tr>
+              <td>en</td>
+              <td>TTFB 723 ms · WER 0% · lang 92% · human 4.08 (n=54)</td>
+              <td>TTFB 789 ms · WER 3% · lang 93% · human 4.06 (n=54)</td>
+              <td>TTFB 1246 ms · WER 6% · lang 98% · human 3.74 (n=51)</td>
+            </tr>
+            <tr>
+              <td>hi</td>
+              <td>TTFB 684 ms · WER 7% · lang 100% · human 4.02 (n=30)</td>
+              <td>TTFB 860 ms · WER 7% · lang 97% · human 4.08 (n=30)</td>
+              <td>TTFB 1250 ms · WER 3% · lang 96% · human 3.90 (n=30)</td>
+            </tr>
+            <tr>
+              <td>hi-en</td>
+              <td>TTFB 731 ms · WER 16% · lang 96% · human 4.07 (n=24)</td>
+              <td>TTFB 767 ms · WER 20% · lang 91% · human 3.83 (n=24)</td>
+              <td>TTFB 1297 ms · WER 6% · lang 100% · human 3.83 (n=21)</td>
+            </tr>
+            <tr>
+              <td>mr</td>
+              <td>TTFB 668 ms · WER 30% · lang 100% · human 4.20 (n=6)</td>
+              <td>TTFB 1023 ms · WER 10% · lang 83% · human 3.80 (n=6)</td>
+              <td>TTFB 1303 ms · WER 0% · lang 83% · human 3.67 (n=6)</td>
+            </tr>
+            <tr>
+              <td>ta</td>
+              <td>TTFB 741 ms · WER 25% · lang 83% · human 3.95 (n=6)</td>
+              <td>TTFB 840 ms · WER 13% · lang 100% · human 4.50 (n=6)</td>
+              <td>TTFB 1240 ms · WER 0% · lang 67% · human 3.75 (n=6)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Test environment</h2>
+      <ul>
+        <li>OS: win32 10.0.26200 (x64), 12 CPUs, Node v25.6.1</li>
+        <li>Timezone: Asia/Calcutta · App version 0.1.0</li>
+        <li>Network info was not recorded for this report.</li>
+      </ul>
+      <h2>How to read this report</h2>
+      <ul>
+        <li>
+          WER/CER compare what each provider says it heard against the text the clip was made from.
+          OpenAI and Gemini transcripts come from a side channel that is not guaranteed to match
+          what the model actually processed; Sarvam shows its real STT output.
+        </li>
+        <li>
+          Latency medians are per (case, turn) over repeats first, then across cases. Fewer than 3
+          repeats per case makes them noisy.
+        </li>
+        <li>
+          Language correctness is an automatic screen (scripts and function words), not a human
+          judgement.
+        </li>
+        <li>
+          Cost is an estimate from config/pricing.json; &quot;cost n&quot; counts turns where it
+          could be computed.
+        </li>
+        <li>
+          Human scores: the confidence interval treats ratings as independent; several ratings by
+          one rater on one item are correlated, so it is slightly optimistic. Cells under 10 ratings
+          are flagged &quot;small n&quot;.
+        </li>
+        <li>
+          Costs are estimates from config/pricing.json (edit it when prices change). Unknown cost is
+          shown as &quot;–&quot;, never 0.
+        </li>
+        <li>
+          This is one machine, one network and one point in time. Re-run before deciding anything
+          expensive.
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

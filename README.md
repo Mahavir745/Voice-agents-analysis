@@ -95,5 +95,3 @@ The Results tab shows, for all runs or one batch: a recommendations table, a lea
 Verified here: unit and integration tests (resampling, VAD, WER/CER, language detection, cost, statistics, recommendations, rating blindness, runner retries and cancellation, exports, report rendering) and end-to-end runs through the real server and browser UI with the **mock provider**. The OpenAI, Gemini and Sarvam adapters were tested only against fake servers written from the docs, never against the real services, because no API keys were available. Their open assumptions (usage field shapes, tool-call round trips, TTS codec details, and so on) are listed per milestone in [docs/PROVIDERS.md](docs/PROVIDERS.md). Microphone capture, audio playback and file-upload conversion in the browser were not exercised.
 
 First steps with real keys: put keys in `.env`, run a few cases on one provider at a time with `DEBUG_USAGE=1`, compare the logged usage objects with what the adapters assume, then run the full suite.
-#   V o i c e - a g e n t s - a n a l y s i s  
- 

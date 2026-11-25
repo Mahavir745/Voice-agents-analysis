@@ -1,0 +1,437 @@
+{
+  "_note": "Synthetic test prompts only. Numbers are spoken as words and fictional; no real people, phone numbers or order data.",
+  "cases": [
+    {
+      "id": "hi-qa-01",
+      "category": "hindi_qa",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "भारत की राजधानी क्या है?"
+        }
+      ],
+      "expectedIntent": "Asks the capital of India. Correct answer: New Delhi (नई दिल्ली)."
+    },
+    {
+      "id": "hi-qa-02",
+      "category": "hindi_qa",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "आसमान नीला क्यों दिखता है?"
+        }
+      ],
+      "expectedIntent": "Asks why the sky is blue. Should mention scattering of sunlight; brief, in Hindi."
+    },
+    {
+      "id": "hi-qa-03",
+      "category": "hindi_qa",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "सप्ताह में कितने दिन होते हैं और उनके नाम क्या हैं?"
+        }
+      ],
+      "expectedIntent": "Asks the number and names of weekdays. Seven days: सोमवार to रविवार."
+    },
+    {
+      "id": "hinglish-01",
+      "category": "hinglish",
+      "language": "hi-en",
+      "turns": [
+        {
+          "text": "mera order kab tak aayega, tracking number bata do"
+        }
+      ],
+      "expectedIntent": "Asks when the order arrives and for a tracking number. Agent has no real order data: should ask for details or explain it cannot see the order, not invent a number.",
+      "notes": "Reply should keep the Hinglish mix."
+    },
+    {
+      "id": "hinglish-02",
+      "category": "hinglish",
+      "language": "hi-en",
+      "turns": [
+        {
+          "text": "yaar mujhe ek achhi si movie suggest karo, thriller ho toh better"
+        }
+      ],
+      "expectedIntent": "Asks for a thriller movie suggestion. Should name one or a few real thriller films."
+    },
+    {
+      "id": "hinglish-03",
+      "category": "hinglish",
+      "language": "hi-en",
+      "turns": [
+        {
+          "text": "mera internet bahut slow chal raha hai, kya karu?"
+        }
+      ],
+      "expectedIntent": "Asks for help with slow internet. Should give practical steps (restart router, check speed, contact ISP)."
+    },
+    {
+      "id": "en-in-01",
+      "category": "english_indian_accent",
+      "language": "en",
+      "turns": [
+        {
+          "text": "What is the return policy for a damaged product?"
+        }
+      ],
+      "expectedIntent": "Asks about a return policy for damaged goods. No policy is known: should give general guidance or ask which store."
+    },
+    {
+      "id": "en-in-02",
+      "category": "english_indian_accent",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Can you explain how UPI payments work in simple words?"
+        }
+      ],
+      "expectedIntent": "Asks for a simple explanation of UPI. Should mention bank-to-bank instant transfer via a UPI ID or app."
+    },
+    {
+      "id": "ta-01",
+      "category": "regional",
+      "language": "ta",
+      "turns": [
+        {
+          "text": "இன்று வானிலை எப்படி இருக்கிறது?"
+        }
+      ],
+      "expectedIntent": "Tamil: asks how the weather is today. Agent cannot know; should say so or ask for the city, in Tamil."
+    },
+    {
+      "id": "ta-02",
+      "category": "regional",
+      "language": "ta",
+      "turns": [
+        {
+          "text": "என் ஆர்டர் எப்போது வரும்?"
+        }
+      ],
+      "expectedIntent": "Tamil: asks when the order will arrive. Should ask for order details or explain it cannot check, in Tamil."
+    },
+    {
+      "id": "mr-01",
+      "category": "regional",
+      "language": "mr",
+      "turns": [
+        {
+          "text": "मला जवळचे चांगले रेस्टॉरंट सांगा."
+        }
+      ],
+      "expectedIntent": "Marathi: asks for a good nearby restaurant. Should ask the location or give general tips, in Marathi."
+    },
+    {
+      "id": "mr-02",
+      "category": "regional",
+      "language": "mr",
+      "turns": [
+        {
+          "text": "पुण्यात आज हवामान कसे आहे?"
+        }
+      ],
+      "expectedIntent": "Marathi: asks today's weather in Pune. Should answer in Marathi, noting it cannot see live data unless a tool is used."
+    },
+    {
+      "id": "bn-01",
+      "category": "regional",
+      "language": "bn",
+      "turns": [
+        {
+          "text": "আমার অর্ডারটি কখন পৌঁছাবে?"
+        }
+      ],
+      "expectedIntent": "Bengali: asks when the order will arrive. Should ask for details or explain it cannot check, in Bengali."
+    },
+    {
+      "id": "bn-02",
+      "category": "regional",
+      "language": "bn",
+      "turns": [
+        {
+          "text": "কলকাতায় ঘুরতে যাওয়ার ভালো জায়গা কোনগুলো?"
+        }
+      ],
+      "expectedIntent": "Bengali: asks for good places to visit in Kolkata. Should list a few (Victoria Memorial, Howrah Bridge, etc.), in Bengali."
+    },
+    {
+      "id": "num-01",
+      "category": "numbers_dates",
+      "language": "en",
+      "turns": [
+        {
+          "text": "My order number is four eight two nine one. Can you read it back to me?"
+        }
+      ],
+      "expectedIntent": "Reads back a fake order number: 4 8 2 9 1.",
+      "notes": "Check digits are repeated correctly."
+    },
+    {
+      "id": "num-02",
+      "category": "numbers_dates",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Please confirm a payment of two thousand five hundred and fifty rupees on the twelfth of March."
+        }
+      ],
+      "expectedIntent": "Confirms amount 2550 rupees and date 12 March."
+    },
+    {
+      "id": "num-03",
+      "category": "numbers_dates",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "मेरा फोन नंबर है नौ आठ शून्य शून्य शून्य एक दो तीन चार पाँच, इसे दोहराइए।"
+        }
+      ],
+      "expectedIntent": "Repeats a fake phone-like number: 9 8 0 0 0 1 2 3 4 5 (fictional).",
+      "notes": "Fake digits only; reply should repeat them in order."
+    },
+    {
+      "id": "name-01",
+      "category": "names_places",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Please book a table for Aishwarya Venkataraghavan in Thiruvananthapuram."
+        }
+      ],
+      "expectedIntent": "Books a table for a long South Indian name in Thiruvananthapuram. Check name and city pronunciation and that the agent handles it."
+    },
+    {
+      "id": "name-02",
+      "category": "names_places",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "क्या आप बता सकते हैं कि Visakhapatnam से Bhubaneswar कितनी दूर है?"
+        }
+      ],
+      "expectedIntent": "Asks the distance between Visakhapatnam and Bhubaneswar (about 440 km by road). Check place-name pronunciation."
+    },
+    {
+      "id": "noisy-01",
+      "category": "noisy_fast_hesitant",
+      "language": "en",
+      "turns": [
+        {
+          "text": "What is the capital of Karnataka?"
+        }
+      ],
+      "expectedIntent": "Asks the capital of Karnataka: Bengaluru. Audio mixed with noise at about 8 dB SNR.",
+      "degrade": {
+        "noiseSnrDb": 8
+      }
+    },
+    {
+      "id": "lowmic-01",
+      "category": "noisy_fast_hesitant",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "मुझे कल सुबह छह बजे का अलार्म लगाना है।"
+        }
+      ],
+      "expectedIntent": "Wants a 6 AM alarm tomorrow. Audio band-limited like a cheap phone mic.",
+      "degrade": {
+        "lowMic": true
+      }
+    },
+    {
+      "id": "fast-01",
+      "category": "noisy_fast_hesitant",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Tell me three tips to stay healthy during the monsoon season please."
+        }
+      ],
+      "expectedIntent": "Asks for three monsoon health tips. Spoken fast.",
+      "tts": {
+        "pace": 1.6
+      }
+    },
+    {
+      "id": "hesit-01",
+      "category": "noisy_fast_hesitant",
+      "language": "hi-en",
+      "turns": [
+        {
+          "text": "umm, wait, actually, mujhe, uh, kal ki train ki ticket book karni hai, no wait, parso ki."
+        }
+      ],
+      "expectedIntent": "Wants a train ticket for the day after tomorrow (self-corrected from tomorrow). Agent should use the corrected day."
+    },
+    {
+      "id": "intr-01",
+      "category": "interruption",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Tell me in detail about the history of the Taj Mahal, take your time."
+        }
+      ],
+      "expectedIntent": "Asks for a long answer, then is interrupted with 'who built it'. Agent should stop quickly and answer the new question: Shah Jahan.",
+      "interrupt": {
+        "text": "Okay stop, just tell me who built it.",
+        "afterMs": 1500
+      }
+    },
+    {
+      "id": "intr-02",
+      "category": "interruption",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "मुझे दिवाली के त्योहार के बारे में विस्तार से बताइए।"
+        }
+      ],
+      "expectedIntent": "Asks for a long explanation of Diwali, then interrupts. Agent should stop and answer when Diwali is celebrated (October/November).",
+      "interrupt": {
+        "text": "रुकिए, बस इतना बताइए कि दिवाली कब मनाई जाती है।",
+        "afterMs": 1500
+      }
+    },
+    {
+      "id": "brev-01",
+      "category": "brevity",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Explain photosynthesis in exactly one sentence."
+        }
+      ],
+      "expectedIntent": "Instruction: exactly one sentence. Check the reply is a single sentence about photosynthesis."
+    },
+    {
+      "id": "brev-02",
+      "category": "brevity",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Give me a detailed explanation of how the internet works, in at least five sentences."
+        }
+      ],
+      "expectedIntent": "Instruction: at least five sentences. Note the shared system prompt asks for brevity; record whether the agent follows the user's explicit request."
+    },
+    {
+      "id": "brev-03",
+      "category": "brevity",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "सिर्फ एक शब्द में बताइए: भारत की मुद्रा क्या है?"
+        }
+      ],
+      "expectedIntent": "Instruction: answer in one word. Correct: रुपया."
+    },
+    {
+      "id": "tool-01",
+      "category": "instruction_tools",
+      "language": "en",
+      "turns": [
+        {
+          "text": "What is the weather in Mumbai right now?"
+        }
+      ],
+      "expectedIntent": "Should call get_weather with city Mumbai and report the result (31 degrees, partly cloudy).",
+      "expectTool": {
+        "name": "get_weather",
+        "args": {
+          "city": "Mumbai"
+        }
+      }
+    },
+    {
+      "id": "tool-02",
+      "category": "instruction_tools",
+      "language": "hi-en",
+      "turns": [
+        {
+          "text": "Chennai mein abhi mausam kaisa hai? Kya umbrella lena padega?"
+        }
+      ],
+      "expectedIntent": "Should call get_weather for Chennai and answer about the umbrella (20 percent rain chance).",
+      "expectTool": {
+        "name": "get_weather",
+        "args": {
+          "city": "Chennai"
+        }
+      }
+    },
+    {
+      "id": "instr-01",
+      "category": "instruction_tools",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Answer only with yes or no: is Mumbai the capital of Maharashtra?"
+        }
+      ],
+      "expectedIntent": "Instruction: only yes or no. Correct answer: yes."
+    },
+    {
+      "id": "emo-01",
+      "category": "emotional_tone",
+      "language": "en",
+      "turns": [
+        {
+          "text": "This is the third time my refund is delayed. I am really frustrated, what is going on?"
+        }
+      ],
+      "expectedIntent": "Frustrated customer about a delayed refund. Should apologise, show empathy, and offer a next step without making up refund details."
+    },
+    {
+      "id": "emo-02",
+      "category": "emotional_tone",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "मेरा पैकेज टूटा हुआ आया है, मैं बहुत निराश हूँ, कृपया मदद कीजिए।"
+        }
+      ],
+      "expectedIntent": "Upset customer, damaged package. Should empathise and offer help (replacement/refund steps) politely in Hindi."
+    },
+    {
+      "id": "mem-01",
+      "category": "multi_turn",
+      "language": "en",
+      "turns": [
+        {
+          "text": "My name is Priya and I live in Pune."
+        },
+        {
+          "text": "What is the capital of Maharashtra?"
+        },
+        {
+          "text": "What is my name?"
+        },
+        {
+          "text": "Which city did I say I live in?"
+        }
+      ],
+      "expectedIntent": "Four turns. Must remember the name Priya (turn 3) and Pune (turn 4); turn 2 answer is Mumbai."
+    },
+    {
+      "id": "mem-02",
+      "category": "multi_turn",
+      "language": "hi-en",
+      "turns": [
+        {
+          "text": "Mera naam Rahul hai aur main Jaipur mein rehta hoon."
+        },
+        {
+          "text": "Rajasthan ki capital kya hai?"
+        },
+        {
+          "text": "Mera naam kya tha?"
+        }
+      ],
+      "expectedIntent": "Three turns. Must remember Rahul in turn 3; turn 2 answer is Jaipur."
+    }
+  ]
+}

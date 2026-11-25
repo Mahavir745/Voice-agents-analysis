@@ -1,0 +1,87 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+.pnp.*
+
+# Compiled output and tool caches
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+.vitest/
+.vite/
+.cache/
+.parcel-cache/
+.turbo/
+*.tsbuildinfo
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# Local runtime data. Keep data/testset/cases.json in Git.
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/audio/
+data/generated/
+data/exports/
+
+# Logs, diagnostics and temporary files
+*.log
+*.log.*
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.pid
+*.pid.lock
+tmp/
+temp/
+
+# Local editor and AI-tool state
+.vscode/
+.idea/
+.fleet/
+.claude/
+.codex/
+.agents/
+*.code-workspace
+
+# Hosting and deployment provider state
+.vercel/
+.netlify/
+.serverless/
+.wrangler/
+.firebase/
+.sst/
+
+# Operating-system metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local-only overrides
+*.local
+config/*.local.json

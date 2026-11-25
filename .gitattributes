@@ -1,0 +1,21 @@
+# Keep repository text files consistent across Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Windows command files require CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets must never receive line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.wav binary
+*.mp3 binary
+*.m4a binary
+*.woff binary
+*.woff2 binary
+*.sqlite binary
+*.db binary
