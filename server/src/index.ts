@@ -57,8 +57,10 @@ function passwordOk(candidate: string | undefined): boolean {
 const readJson = (file: string) => JSON.parse(readFileSync(path.join(CONFIG_DIR, file), 'utf8'));
 
 app.addHook('onRequest', async (req, reply) => {
+  // /api/health stays public so the host's health check can reach it without the password.
   if (
     req.url.startsWith('/api/') &&
+    req.url !== '/api/health' &&
     !passwordOk(req.headers['x-app-password'] as string | undefined)
   ) {
     return reply.code(401).send({ error: 'unauthorized' });

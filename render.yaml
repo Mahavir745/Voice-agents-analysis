@@ -11,8 +11,9 @@ services:
         value: production
       - key: HOST
         value: 0.0.0.0
+      # Required because HOST is public. Render generates it; read it in Dashboard > Environment.
       - key: APP_PASSWORD
-        sync: false
+        generateValue: true
       - key: OPENAI_API_KEY
         sync: false
       - key: GEMINI_API_KEY

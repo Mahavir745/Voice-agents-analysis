@@ -20,8 +20,7 @@
     "format": "prettier --write .",
     "check-secrets": "node scripts/check-secrets.mjs",
     "prepare": "node scripts/install-hooks.mjs",
-    "generate-audio": "tsx scripts/generate_test_audio.ts",
-    "sample-report": "tsx scripts/generate_sample_report.ts"
+    "generate-audio": "tsx scripts/generate_test_audio.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

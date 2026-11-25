@@ -88,8 +88,6 @@ The Results tab shows, for all runs or one batch: a recommendations table, a lea
 
 **Test environment / network info:** the report lists OS, CPU count, Node version and timezone (never host or user name). "Measure latency to provider APIs" records the median round trip to each provider host (no credentials sent). The optional "approximate location" button contacts ipinfo.io, which sees this machine's public IP; only country, region, city and network name are kept, and "Delete all data" removes them.
 
-**Sample report:** [docs/sample-report.html](docs/sample-report.html) and [docs/sample-report.md](docs/sample-report.md) show the format using **synthetic, made-up data**, watermarked as such. Regenerate with `npm run sample-report`. Do not read any number in it as a result.
-
 ## What is verified (and what is not)
 
 Verified here: unit and integration tests (resampling, VAD, WER/CER, language detection, cost, statistics, recommendations, rating blindness, runner retries and cancellation, exports, report rendering) and end-to-end runs through the real server and browser UI with the **mock provider**. The OpenAI, Gemini and Sarvam adapters were tested only against fake servers written from the docs, never against the real services, because no API keys were available. Their open assumptions (usage field shapes, tool-call round trips, TTS codec details, and so on) are listed per milestone in [docs/PROVIDERS.md](docs/PROVIDERS.md). Microphone capture, audio playback and file-upload conversion in the browser were not exercised.
